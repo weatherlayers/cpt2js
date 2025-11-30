@@ -20,8 +20,9 @@ export interface ParseOptions {
 
 const DEFAULT_MODE: InterpolationMode = 'rgb';
 
-function parseValue(value: string | number, bounds: [number, number]): number | null | undefined {
-  if (typeof value === 'string') {
+function parseValue(value_: string | number, bounds: [number, number]): number | null | undefined {
+  if (typeof value_ === 'string') {
+    const value = value_.trim();
     if (value[value.length - 1] === '%') {
       const percentage = parseFloat(value) / 100;
       if (percentage < 0 || percentage > 1) {
@@ -45,8 +46,8 @@ function parseValue(value: string | number, bounds: [number, number]): number | 
     } else {
       return parseFloat(value);
     }
-  } else if (typeof value === 'number') {
-    return value;
+  } else if (typeof value_ === 'number') {
+    return value_;
   } else {
     throw new Error('Invalid state');
   }
