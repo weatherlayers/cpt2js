@@ -57,7 +57,8 @@ function splitColor(color: string): PaletteColor {
 }
 
 export function parsePaletteTextInternal(paletteText: string): { paletteArray: PaletteArray, mode?: InterpolationMode } {
-  const lines = paletteText.trim().split('\n');
+  const lines = paletteText.split('\n')
+    .map(line => line.trim());
   const isGmt4 = isGmt4Text(lines);
   const isGmt5 = isGmt5Text(lines);
   const mode = getMode(lines);
