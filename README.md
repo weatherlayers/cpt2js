@@ -129,6 +129,36 @@ const paletteScale = parsePalette(palette, { bounds: [0, 100] });
 paletteScale(50).toString(); // '#808080'
 ```
 
+### Color stops
+
+The color stops of the scale function are available with `paletteScale.domain()` for values, and `paletteScale.colors()` for colors.
+
+A palette may contain multiple stops with the same value. Some libraries require strictly ascending values, for example MapLibre, so the repeated values need to be slightly increased:
+
+```
+import { parsePalette } from 'cpt2js';
+
+const palette = `
+-100 darkblue
+0    lightblue
+0    green
+100  white
+`;
+const paletteScale = parsePalette(palette);
+const values = paletteScale.domain(); // [-100, 0, 0, 100]
+const colors = paletteScale.colors(); // ['#00008b', '#add8e6', '#008000', '#ffffff']
+
+const colorRelief = [
+  'interpolate',
+  ['linear'],
+  ['elevation'],
+  ...values.flatMap((value, i) => [
+    value === values[i - 1] ? value + 1e-6 : value,
+    colors[i],
+  ]),
+];
+```
+
 ### Color ramp
 
 The library exposes a function `colorRampCanvas`, which can be used to color ramp the scale function to a canvas. The canvas can be encoded to a Data URL and rendered as an image.

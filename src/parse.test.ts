@@ -48,4 +48,11 @@ describe('parsePalette', () => {
       assert(isFinite(color[2]));
     }
   });
+
+  test('exposes all color stops', () => {
+    const actual = parsePalette('-100 darkblue\n0 lightblue\n0 green\n100 white\nnv black');
+
+    assert.deepStrictEqual(actual.domain(), [-100, 0, 0, 100]);
+    assert.deepStrictEqual(actual.colors(), ['#00008b', '#add8e6', '#008000', '#ffffff']);
+  });
 });
