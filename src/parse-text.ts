@@ -5,8 +5,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import type { InterpolationMode } from 'chroma-js';
+import type chroma from 'chroma-js';
 
+export type InterpolationMode = chroma.InterpolationMode;
 export type PaletteColor = string | number | [string, string, string] | [number, number, number] | [string, string, string, string] | [number, number, number, number];
 export type PaletteEntry = [string | number, PaletteColor];
 export type PaletteArray = PaletteEntry[];

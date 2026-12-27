@@ -8,8 +8,8 @@
 import chroma from './chroma.js';
 import { parsePaletteTextInternal } from './parse-text.js';
 
-import type { InterpolationMode, Scale } from 'chroma-js';
-import type { PaletteColor, PaletteEntry, PaletteArray } from './parse-text.js';
+import type { Scale } from 'chroma-js';
+import type { InterpolationMode, PaletteColor, PaletteEntry, PaletteArray } from './parse-text.js';
 
 export type { Scale, PaletteColor, PaletteEntry, PaletteArray };
 export type Palette = string | PaletteArray;

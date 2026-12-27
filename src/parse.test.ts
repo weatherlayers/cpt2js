@@ -48,4 +48,20 @@ describe('parsePalette', () => {
       assert(isFinite(color[2]));
     }
   });
+
+  test('exposes all color stops', () => {
+    const actual = parsePalette('-100 darkblue\n0 lightblue\n0 green\n100 white\nnv black');
+
+    assert.deepStrictEqual(actual.domain(), [-100, 0, 0, 100]);
+    assert.deepStrictEqual(actual.colors(), ['#00008b', '#add8e6', '#008000', '#ffffff']);
+  });
+
+  test('ignores leading and trailing whitespace', () => {
+    for (const text of ['0 0 0 0 100 255 255 255', '0 0/0/0 100 255/255/255', '0 black\n100 white']) {
+      const actual = parsePalette(text.split('\n').map(line => `\t ${line} \t\r`).join('\n'));
+
+      assert.deepStrictEqual(actual.domain(), [0, 100]);
+      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+    }
+  });
 });
