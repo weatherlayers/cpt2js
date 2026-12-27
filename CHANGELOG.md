@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- re-release to fix a release issue
+
 ## 2.0.0
 
 - **BREAKING CHANGE**: `paletteScale.domain()` returns values of all color stops, instead of only min and max
