@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0
+
+- **BREAKING CHANGE**: `paletteScale.domain()` returns values of all color stops, instead of only min and max
+- **BREAKING CHANGE**: `color.css()` returns a color formatted with spaces, e.g. `rgb(255 0 0)` instead of `rgb(255,0,0)`
+- fix parsing palettes with leading and trailing whitespace on lines
+- update chroma-js to 3.3.0
+- update dependencies
+
 ## 1.6.2
 
 - update published dist files
