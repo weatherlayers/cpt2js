@@ -36,6 +36,12 @@ function isGmt5Text(lines: string[]): boolean {
       if (line.match(/\d+\-\d+\-\d+/) || line.match(/\d+\/\d+\/\d+/)) {
         return true;
       }
+      // slice starting with a named or hex color, e.g. `0 black 1 white`
+      // not ambiguous with `value R G B [A]`, where the second field is always a number
+      const fields = line.split(LINE_SEPARATOR_REGEX);
+      if ((fields.length === 4 || fields.length === 5) && !isNumeric(fields[1])) {
+        return true;
+      }
     }
     return false;
   });
@@ -72,22 +78,14 @@ export function parsePaletteTextInternal(paletteText: string): { paletteArray: P
   const paletteArray: PaletteArray = [];
   for (let paletteLine of paletteLines) {
     const fields = paletteLine.split(LINE_SEPARATOR_REGEX);
-    if ((fields.length === 4 || fields.length === 5) && !isNumeric(fields[1])) {
-      // GMT slice starting with a named or hex color, e.g. `0 black 1 white`
-      // not ambiguous with `value R G B [A]`, where the second field is always a number
-      paletteArray.push([fields[0], splitColor(fields[1])]);
-      paletteArray.push([fields[2], splitColor(fields[3])]);
-    } else if (isGmt4) {
+    if (isGmt4 || isGmt5) {
+      // GMT4 and GMT5 lines can be mixed in a single file, GMT detects the format of each line by the number of fields
       if (fields.length === 8 || fields.length === 9) {
         paletteArray.push([fields[0], [fields[1], fields[2], fields[3]]]);
         paletteArray.push([fields[4], [fields[5], fields[6], fields[7]]]);
-      } else if (fields.length === 4 || fields.length === 5) {
+      } else if (fields.length === 4 && ['B', 'F', 'N'].includes(fields[0])) {
         paletteArray.push([fields[0], [fields[1], fields[2], fields[3]]]);
-      } else {
-        // ignore
-      }
-    } else if (isGmt5) {
-      if (fields.length === 4 || fields.length === 5) {
+      } else if (fields.length === 4 || fields.length === 5) {
         paletteArray.push([fields[0], splitColor(fields[1])]);
         paletteArray.push([fields[2], splitColor(fields[3])]);
       } else if (fields.length === 2 || fields.length === 3) {
