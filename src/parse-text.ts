@@ -19,26 +19,20 @@ function isLineComment(line: string): boolean {
   return line.startsWith('#');
 }
 
-function isGmt4Text(lines: string[]): boolean {
+function isGmtText(lines: string[]): boolean {
   return lines.some(line => {
     if (!isLineComment(line)) {
-      if (line.split(LINE_SEPARATOR_REGEX).length >= 8) {
+      const fields = line.split(LINE_SEPARATOR_REGEX);
+      // GMT4 slice, e.g. `0 0 0 0 1 255 255 255`
+      if (fields.length >= 8) {
         return true;
       }
-    }
-    return false;
-  });
-}
-
-function isGmt5Text(lines: string[]): boolean {
-  return lines.some(line => {
-    if (!isLineComment(line)) {
+      // GMT5 color, e.g. `0 0/0/0 1 255/255/255`
       if (line.match(/\d+\-\d+\-\d+/) || line.match(/\d+\/\d+\/\d+/)) {
         return true;
       }
-      // slice starting with a named or hex color, e.g. `0 black 1 white`
+      // GMT5 slice starting with a named or hex color, e.g. `0 black 1 white`
       // not ambiguous with `value R G B [A]`, where the second field is always a number
-      const fields = line.split(LINE_SEPARATOR_REGEX);
       if ((fields.length === 4 || fields.length === 5) && !isNumeric(fields[1])) {
         return true;
       }
@@ -70,15 +64,14 @@ function splitColor(color: string): PaletteColor {
 export function parsePaletteTextInternal(paletteText: string): { paletteArray: PaletteArray, mode?: InterpolationMode } {
   const lines = paletteText.split('\n')
     .map(line => line.trim());
-  const isGmt4 = isGmt4Text(lines);
-  const isGmt5 = isGmt5Text(lines);
+  const isGmt = isGmtText(lines);
   const mode = getMode(lines);
 
   const paletteLines = lines.filter(x => !!x && !x.startsWith('#'))
   const paletteArray: PaletteArray = [];
   for (let paletteLine of paletteLines) {
     const fields = paletteLine.split(LINE_SEPARATOR_REGEX);
-    if (isGmt4 || isGmt5) {
+    if (isGmt) {
       // GMT4 and GMT5 lines can be mixed in a single file, GMT detects the format of each line by the number of fields
       if (fields.length === 8 || fields.length === 9) {
         paletteArray.push([fields[0], [fields[1], fields[2], fields[3]]]);
