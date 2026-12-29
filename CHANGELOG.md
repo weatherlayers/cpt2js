@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2
+
+- fix parsing GMT palettes with named and hex colors, e.g. `0 black 1 white`
+- fix parsing GMT palettes with labels, e.g. `0 black 1 white ; Label`
+- fix parsing GMT palettes with mixed GMT4 and GMT5 lines
+- fix ignored nodata color in GMT4 palettes, if it is a named, hex or grayscale color, e.g. `N 128`
+
 ## 2.0.1
 
 - re-release to fix a release issue
