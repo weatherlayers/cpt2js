@@ -64,4 +64,25 @@ describe('parsePalette', () => {
       assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
     }
   });
+
+  test('parses GMT slices with named and hex colors', () => {
+    for (const text of ['0 black 1 white', '0 black 1 white L', '0 #000000 1 #ffffff', '0 black 1 255']) {
+      const actual = parsePalette(text);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+    }
+  });
+
+  test('parses GMT slices with named colors in HSV mode', () => {
+    const actual = parsePalette('# COLOR_MODEL = hsv\n0 magenta 1 red');
+
+    assert.deepStrictEqual(actual.domain(), [0, 1]);
+    assert.deepStrictEqual(actual.colors(), ['#ff00ff', '#ff0000']);
+  });
+
+  test('keeps parsing numeric fields as a single RGB or RGBA color', () => {
+    assert.deepStrictEqual(parsePalette('0 0 1 255\n1 1 2 3').colors(), ['#0001ff', '#010203']);
+    assert.deepStrictEqual(parsePalette('0 0 1 255 255\n1 1 2 3 255').colors(), ['#0001ff', '#010203']);
+  });
 });

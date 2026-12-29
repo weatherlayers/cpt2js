@@ -52,6 +52,10 @@ function getMode(lines: string[]): InterpolationMode | undefined {
   return undefined;
 }
 
+function isNumeric(text: string): boolean {
+  return text !== '' && isFinite(Number(text));
+}
+
 function splitColor(color: string): PaletteColor {
   const colorArray = color.split(COLOR_SEPARATOR_REGEX);
   return colorArray.length === 1 ? colorArray[0] : colorArray as PaletteColor;
@@ -68,7 +72,12 @@ export function parsePaletteTextInternal(paletteText: string): { paletteArray: P
   const paletteArray: PaletteArray = [];
   for (let paletteLine of paletteLines) {
     const fields = paletteLine.split(LINE_SEPARATOR_REGEX);
-    if (isGmt4) {
+    if ((fields.length === 4 || fields.length === 5) && !isNumeric(fields[1])) {
+      // GMT slice starting with a named or hex color, e.g. `0 black 1 white`
+      // not ambiguous with `value R G B [A]`, where the second field is always a number
+      paletteArray.push([fields[0], splitColor(fields[1])]);
+      paletteArray.push([fields[2], splitColor(fields[3])]);
+    } else if (isGmt4) {
       if (fields.length === 8 || fields.length === 9) {
         paletteArray.push([fields[0], [fields[1], fields[2], fields[3]]]);
         paletteArray.push([fields[4], [fields[5], fields[6], fields[7]]]);
