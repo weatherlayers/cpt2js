@@ -97,11 +97,19 @@ describe('parsePalette', () => {
     }
   });
 
-  test('parses GMT lines with named colors in HSV mode', () => {
-    const actual = parsePalette('# COLOR_MODEL = hsv\n0 magenta 1 red');
+  test('parses HSV lines', () => {
+    for (const text of [
+      '0 0 1 1 1 120 1 1',
+      '0 0-1-1 1 120-1-1',
+      '0 red 1 lime',
+      '0 0 1 1\n1 120 1 1',
+    ]) {
+      const actual = parsePalette(`# COLOR_MODEL = hsv\n${text}`);
 
-    assert.deepStrictEqual(actual.domain(), [0, 1]);
-    assert.deepStrictEqual(actual.colors(), ['#ff00ff', '#ff0000']);
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSV, it would be #808000 in RGB
+    }
   });
 
   test('parses mixed GMT4 and GMT5 lines', () => {
