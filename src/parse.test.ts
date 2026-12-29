@@ -97,6 +97,21 @@ describe('parsePalette', () => {
     }
   });
 
+  test('parses HSL lines', () => {
+    for (const text of [
+      '0 0 1 0.5 1 120 1 0.5',
+      '0 0-1-0.5 1 120-1-0.5',
+      '0 red 1 lime',
+      '0 0 1 0.5\n1 120 1 0.5',
+    ]) {
+      const actual = parsePalette(`# COLOR_MODEL = hsl\n${text}`);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSL, it would be #808000 in RGB
+    }
+  });
+
   test('parses HSV lines', () => {
     for (const text of [
       '0 0 1 1 1 120 1 1',
