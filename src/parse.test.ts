@@ -96,8 +96,14 @@ describe('parsePalette', () => {
     }
   });
 
-  test('keeps parsing numeric fields as a single RGB or RGBA color', () => {
-    for (const text of ['0 0 1 255\n1 1 2 3', '0 0 1 255 255\n1 1 2 3 255']) {
+  test('parses GDAL lines', () => {
+    for (const text of [
+      '0 0 1 255\n1 1 2 3',
+      '0 0 1 255 255\n1 1 2 3 255',
+      '0,0,1,255\n1,1,2,3',
+      '0 0:1:255\n1 1:2:3',
+      '0 0 1 255\n1 1 2 3\nnv 0 0 0 0',
+    ]) {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
