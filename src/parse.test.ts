@@ -97,17 +97,33 @@ describe('parsePalette', () => {
     }
   });
 
-  test('parses GMT4 and GMT5 lines with HSV colors', () => {
+  test('parses lines with HSV colors', () => {
     for (const text of [
       '0 0 1 1 1 120 1 1',
       '0 0-1-1 1 120-1-1',
       '0 red 1 lime',
+      '0 0 1 1\n1 120 1 1',
     ]) {
       const actual = parsePalette(`# COLOR_MODEL = hsv\n${text}`);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
       assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
       assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSV, it would be #808000 in RGB
+    }
+  });
+
+  test('parses lines with HSL colors', () => {
+    for (const text of [
+      '0 0 1 0.5 1 120 1 0.5',
+      '0 0-1-0.5 1 120-1-0.5',
+      '0 red 1 lime',
+      '0 0 1 0.5\n1 120 1 0.5',
+    ]) {
+      const actual = parsePalette(`# COLOR_MODEL = hsl\n${text}`);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSL, it would be #808000 in RGB
     }
   });
 
@@ -138,20 +154,6 @@ describe('parsePalette', () => {
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
       assert.deepStrictEqual(actual.colors(), ['#0001ff', '#010203']);
-    }
-  });
-
-  // not supported by GDAL, COLOR_MODEL is a GMT feature
-  test('parses GDAL-like lines with HSV and HSL colors (cpt2js extension)', () => {
-    for (const text of [
-      '# COLOR_MODEL = hsv\n0 0 1 1\n1 120 1 1',
-      '# COLOR_MODEL = hsl\n0 0 1 0.5\n1 120 1 0.5',
-    ]) {
-      const actual = parsePalette(text);
-
-      assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
-      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSV or HSL, it would be #808000 in RGB
     }
   });
 });
