@@ -65,7 +65,7 @@ describe('parsePalette', () => {
     }
   });
 
-  test('parses GMT slices with named and hex colors', () => {
+  test('parses GMT lines with named and hex colors', () => {
     for (const text of ['0 black 1 white', '0 black 1 white L', '0 #000000 1 #ffffff', '0 black 1 255']) {
       const actual = parsePalette(text);
 
@@ -74,14 +74,14 @@ describe('parsePalette', () => {
     }
   });
 
-  test('parses GMT slices with named colors in HSV mode', () => {
+  test('parses GMT lines with named colors in HSV mode', () => {
     const actual = parsePalette('# COLOR_MODEL = hsv\n0 magenta 1 red');
 
     assert.deepStrictEqual(actual.domain(), [0, 1]);
     assert.deepStrictEqual(actual.colors(), ['#ff00ff', '#ff0000']);
   });
 
-  test('parses mixed GMT4 and GMT5 slices', () => {
+  test('parses mixed GMT4 and GMT5 lines', () => {
     for (const [text, colors] of [
       ['0 0 0 0 1 9 9 9\n1 black 2 white', ['#000000', '#090909', '#000000', '#ffffff']],
       ['0 black 1 white\n1 0 0 0 2 9 9 9', ['#000000', '#ffffff', '#000000', '#090909']],
