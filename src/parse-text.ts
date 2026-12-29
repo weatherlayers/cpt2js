@@ -19,6 +19,11 @@ function isLineComment(line: string): boolean {
   return line.startsWith('#');
 }
 
+// remove GMT label, e.g. `0 0/0/0 1 255/255/255 ; Label`
+function removeLabel(line: string): string {
+  return isLineComment(line) ? line : line.split(';')[0].trim();
+}
+
 function isGmtText(lines: string[]): boolean {
   return lines.some(line => {
     if (!isLineComment(line)) {
@@ -63,7 +68,7 @@ function splitColor(color: string): PaletteColor {
 
 export function parsePaletteTextInternal(paletteText: string): { paletteArray: PaletteArray, mode?: InterpolationMode } {
   const lines = paletteText.split('\n')
-    .map(line => line.trim());
+    .map(line => removeLabel(line.trim()));
   const isGmt = isGmtText(lines);
   const mode = getMode(lines);
 

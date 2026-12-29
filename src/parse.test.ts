@@ -49,6 +49,20 @@ describe('parsePalette', () => {
     }
   });
 
+  test('ignores GMT labels', () => {
+    for (const text of [
+      '0 0 0 0 100 255 255 255 ; Label',
+      '0 0/0/0 100 255/255/255 L ; Lower label ; Upper label',
+      '0 0/0/0 100 255/255/255;Label with many words to look like GMT4',
+      '0 black ; Label\n100 white ; Label',
+    ]) {
+      const actual = parsePalette(text);
+
+      assert.deepStrictEqual(actual.domain(), [0, 100]);
+      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+    }
+  });
+
   test('exposes all color stops', () => {
     const actual = parsePalette('-100 darkblue\n0 lightblue\n0 green\n100 white\nnv black');
 
