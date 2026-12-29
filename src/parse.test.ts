@@ -79,6 +79,19 @@ describe('parsePalette', () => {
     }
   });
 
+  test('parses GMT4 lines with HSV and HSL colors', () => {
+    for (const text of [
+      '# COLOR_MODEL = hsv\n0 0 1 1 1 120 1 1',
+      '# COLOR_MODEL = hsl\n0 0 1 0.5 1 120 1 0.5',
+    ]) {
+      const actual = parsePalette(text);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // it would be #808000 if interpolated in RGB
+    }
+  });
+
   test('parses GMT5 lines', () => {
     for (const text of [
       '0 0/0/0 1 255/255/255',
@@ -97,33 +110,18 @@ describe('parsePalette', () => {
     }
   });
 
-  test('parses lines with HSV colors', () => {
+  test('parses GMT5 lines with HSV and HSL colors', () => {
     for (const text of [
-      '0 0 1 1 1 120 1 1',
-      '0 0-1-1 1 120-1-1',
-      '0 red 1 lime',
-      '0 0 1 1\n1 120 1 1',
+      '# COLOR_MODEL = hsv\n0 0-1-1 1 120-1-1',
+      '# COLOR_MODEL = hsv\n0 red 1 lime',
+      '# COLOR_MODEL = hsl\n0 0-1-0.5 1 120-1-0.5',
+      '# COLOR_MODEL = hsl\n0 red 1 lime',
     ]) {
-      const actual = parsePalette(`# COLOR_MODEL = hsv\n${text}`);
+      const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
       assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
-      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSV, it would be #808000 in RGB
-    }
-  });
-
-  test('parses lines with HSL colors', () => {
-    for (const text of [
-      '0 0 1 0.5 1 120 1 0.5',
-      '0 0-1-0.5 1 120-1-0.5',
-      '0 red 1 lime',
-      '0 0 1 0.5\n1 120 1 0.5',
-    ]) {
-      const actual = parsePalette(`# COLOR_MODEL = hsl\n${text}`);
-
-      assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
-      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // interpolated in HSL, it would be #808000 in RGB
+      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // it would be #808000 if interpolated in RGB
     }
   });
 
@@ -154,6 +152,19 @@ describe('parsePalette', () => {
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
       assert.deepStrictEqual(actual.colors(), ['#0001ff', '#010203']);
+    }
+  });
+
+  test('parses GDAL lines with HSV and HSL colors', () => {
+    for (const text of [
+      '# COLOR_MODEL = hsv\n0 0 1 1\n1 120 1 1',
+      '# COLOR_MODEL = hsl\n0 0 1 0.5\n1 120 1 0.5',
+    ]) {
+      const actual = parsePalette(text);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.strictEqual(actual(0.5).hex(), '#ffff00'); // it would be #808000 if interpolated in RGB
     }
   });
 });
