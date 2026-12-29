@@ -74,14 +74,18 @@ export function parsePaletteTextInternal(paletteText: string): { paletteArray: P
     if (isGmt) {
       // GMT4 and GMT5 lines can be mixed in a single file, GMT detects the format of each line by the number of fields
       if (fields.length === 8 || fields.length === 9) {
+        // GMT4 slice, e.g. `0 0 0 0 1 255 255 255`
         paletteArray.push([fields[0], [fields[1], fields[2], fields[3]]]);
         paletteArray.push([fields[4], [fields[5], fields[6], fields[7]]]);
       } else if (fields.length === 4 && ['B', 'F', 'N'].includes(fields[0])) {
+        // GMT4 background, foreground or nodata, e.g. `B 0 0 0`
         paletteArray.push([fields[0], [fields[1], fields[2], fields[3]]]);
       } else if (fields.length === 4 || fields.length === 5) {
+        // GMT5 slice, e.g. `0 0/0/0 1 255/255/255` or `0 black 1 white`
         paletteArray.push([fields[0], splitColor(fields[1])]);
         paletteArray.push([fields[2], splitColor(fields[3])]);
       } else if (fields.length === 2 || fields.length === 3) {
+        // GMT5 categorical color, background, foreground or nodata, e.g. `0 0/0/0` or `B black`
         paletteArray.push([fields[0], splitColor(fields[1])]);
       } else {
         // ignore
