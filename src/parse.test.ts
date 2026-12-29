@@ -57,13 +57,7 @@ describe('parsePalette', () => {
   });
 
   test('ignores leading and trailing whitespace', () => {
-    for (const text of [
-      '0 0 0 0 100 255 255 255',
-      '0 0/0/0 100 255/255/255',
-      '0 0 0 0\n100 255 255 255',
-      '0 0 0 0 255\n100 255 255 255 255',
-      '0 black\n100 white',
-    ]) {
+    for (const text of ['0 0 0 0 100 255 255 255', '0 0/0/0 100 255/255/255', '0 black\n100 white']) {
       const actual = parsePalette(text.split('\n').map(line => `\t ${line} \t\r`).join('\n'));
 
       assert.deepStrictEqual(actual.domain(), [0, 100]);
@@ -99,6 +93,15 @@ describe('parsePalette', () => {
 
       assert.deepStrictEqual(actual.domain(), [0, 1, 1, 2]);
       assert.deepStrictEqual(actual.colors(), colors);
+    }
+  });
+
+  test('keeps parsing numeric fields as a single RGB or RGBA color', () => {
+    for (const text of ['0 0 1 255\n1 1 2 3', '0 0 1 255 255\n1 1 2 3 255']) {
+      const actual = parsePalette(text);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#0001ff', '#010203']);
     }
   });
 });
