@@ -65,8 +65,31 @@ describe('parsePalette', () => {
     }
   });
 
-  test('parses GMT lines with named and hex colors', () => {
-    for (const text of ['0 black 1 white', '0 black 1 white L', '0 #000000 1 #ffffff', '0 black 1 255']) {
+  test('parses GMT4 lines', () => {
+    for (const text of [
+      '0 0 0 0 1 255 255 255',
+      '0 0 0 0 1 255 255 255 L',
+      '0 0 0 0 1 255 255 255\nB 0 0 0\nF 255 255 255\nN 128 128 128',
+      '0 0 0 0 1 255 255 255\nB black\nF white\nN 128',
+    ]) {
+      const actual = parsePalette(text);
+
+      assert.deepStrictEqual(actual.domain(), [0, 1]);
+      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+    }
+  });
+
+  test('parses GMT5 lines', () => {
+    for (const text of [
+      '0 0/0/0 1 255/255/255',
+      '0 0/0/0 1 255/255/255 L',
+      '0 black 1 white',
+      '0 black 1 white L',
+      '0 #000000 1 #ffffff',
+      '0 black 1 255',
+      '0 0/0/0\n1 255/255/255',
+      '0 0/0/0 1 255/255/255\nB black\nF 255/255/255\nN 128',
+    ]) {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
