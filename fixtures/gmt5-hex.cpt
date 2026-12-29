@@ -1,6 +1,0 @@
-# COLOR_MODEL = RGB
-0	#000000	0.5	#ff0000	L
-0.5	#ff0000	1	#ffffff	B
-B	#000000
-F	#ffffff
-N	#808080

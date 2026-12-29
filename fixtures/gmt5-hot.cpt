@@ -1,7 +1,8 @@
-# COLOR_MODEL = RGB
+# gmt makecpt -Chot
+
 0	black	0.375	red	L
 0.375	red	0.75	yellow	L
 0.75	yellow	1	white	B
 B	black
 F	white
-N	gray
+N	128
