@@ -292,6 +292,13 @@ Named
 1   white
 ```
 
+Numbered X11 colors:
+
+```
+0   gray80
+1   darkorange1
+```
+
 </td>
 </tr>
 

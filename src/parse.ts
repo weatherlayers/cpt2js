@@ -7,6 +7,7 @@
  */
 import chroma from './chroma.js';
 import { parsePaletteTextInternal } from './parse-text.js';
+import { getX11Color } from './x11-colors.js';
 
 import type { Scale } from 'chroma-js';
 import type { InterpolationMode, PaletteColor, PaletteEntry, PaletteArray } from './parse-text.js';
@@ -83,7 +84,7 @@ function parseColor(color: PaletteColor, mode: InterpolationMode): object | stri
       };
     } else {
       // color name
-      return color;
+      return getX11Color(color) ?? color;
     }
   } else {
     throw new Error(`Invalid color ${color}`);
