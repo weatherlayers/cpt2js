@@ -3,7 +3,7 @@ import {dts} from 'rolldown-plugin-dts';
 import {visualizer} from 'rollup-plugin-visualizer';
 
 const postBanner = `/*!
- * Copyright (c) 2022 WeatherLayers.com
+ * Copyright (c) 2022-${new Date().getFullYear()} WeatherLayers.com
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
