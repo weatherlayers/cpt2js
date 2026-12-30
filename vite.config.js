@@ -24,6 +24,7 @@ export default defineConfig(({mode}) => mode === 'types' ? {
     target: 'es2020',
     minify: false,
     sourcemap: true,
+    emptyOutDir: false,
     lib: {entry: 'src/index.ts', name: 'cpt2js'},
     rolldownOptions: {
       output: [
