@@ -38,7 +38,8 @@
   "types": "./dist/cpt2js.d.ts",
   "scripts": {
     "build": "rimraf dist && tsc --noEmit && vite build --app",
-    "dev": "vite build --app --watch",
+    "dev": "vite",
+    "dev-build": "vite build --app --watch",
     "test": "tsx --test src/**/*.test.ts",
     "prepublishOnly": "npm run build"
   },
