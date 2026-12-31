@@ -3,12 +3,6 @@
 <head>
   <meta charset="utf-8">
   <title>cpt2js</title>
-  <script type="module">
-    // load the library from source
-    import * as cpt2js from './src/index.ts';
-
-    window.cpt2js = cpt2js;
-  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
   <style>
     #input {
@@ -78,7 +72,9 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import * as cpt2js from './src/index.ts';
+
     const SAMPLES = new Map([
       ['turbo', `
 # gmt makecpt -Cturbo -T0/1/0.1 -Z
