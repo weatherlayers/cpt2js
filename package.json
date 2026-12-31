@@ -37,8 +37,8 @@
   "browser": "./dist/cpt2js.umd.min.js",
   "types": "./dist/cpt2js.d.ts",
   "scripts": {
-    "build": "rimraf dist && tsc --noEmit && vite build && vite build --mode types",
-    "dev": "vite build --watch",
+    "build": "rimraf dist && tsc --noEmit && vite build --app",
+    "dev": "vite build --app --watch",
     "test": "tsx --test src/**/*.test.ts",
     "prepublishOnly": "npm run build"
   },
