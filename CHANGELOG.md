@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- build with Vite instead of Rollup, no changes in usage
+
 ## 2.0.2
 
 - fix parsing GMT palettes with named and hex colors, e.g. `0 black 1 white`
