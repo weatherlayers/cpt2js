@@ -37,23 +37,19 @@
   "browser": "./dist/cpt2js.umd.min.js",
   "types": "./dist/cpt2js.d.ts",
   "scripts": {
-    "build": "rimraf dist && rollup -c",
-    "dev": "rollup -c -w",
+    "build": "rimraf dist && tsc --noEmit && vite build --app",
+    "dev": "vite build --app --watch",
     "test": "tsx --test src/**/*.test.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^29.1.2",
-    "@rollup/plugin-node-resolve": "^16.1.0",
-    "@rollup/plugin-terser": "^1.1.0",
     "@types/chroma-js": "^3.1.3",
     "chroma-js": "^3.3.0",
-    "rimraf": "^6.1.6",
-    "rollup": "^4.46.2",
-    "rollup-plugin-dts": "^6.5.1",
-    "rollup-plugin-typescript2": "^0.37.0",
+    "rimraf": "^6.1.7",
+    "rolldown-plugin-dts": "^0.31.3",
     "rollup-plugin-visualizer": "^7.3.0",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
   }
 }
