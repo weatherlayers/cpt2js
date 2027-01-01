@@ -5,6 +5,13 @@ import * as url from 'node:url';
 import * as fs from 'fs';
 import { parsePalette } from './parse.js';
 
+// missing in @types/chroma-js
+declare module 'chroma-js' {
+  interface Scale {
+    colors(): string[];
+  }
+}
+
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const PATH = path.join(__dirname, '../fixtures');
 const FILENAMES = fs.readdirSync(PATH).filter(x => x.endsWith('.cpt'));

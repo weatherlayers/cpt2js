@@ -4,6 +4,7 @@
     "target": "es2020",
     "module": "esnext",
     "lib": ["dom", "esnext"],
+    "types": ["node"],
     "esModuleInterop": true,
     "moduleResolution": "bundler",
     "sourceMap": true,
@@ -19,7 +20,6 @@
     "./src/**/*.ts"
   ],
   "exclude": [
-    "./src/**/*.test.ts",
     "node_modules"
   ]
 }
