@@ -33,7 +33,6 @@ function bundle(entrypoint, outputs) {
     build: {
       target: 'es2020',
       minify: false, // minified by output.minify, build.minify keeps whitespace in ES files
-      sourcemap: true,
       lib: {entry: entrypoint},
       rolldownOptions: {
         output: outputs.map(({filename, format, minimize, stats}) => ({
