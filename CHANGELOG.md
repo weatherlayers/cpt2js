@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.4
+
+- remove references to missing source maps
+- update chroma-js to 3.3.2
+
 ## 2.0.3
 
 - build with Vite instead of Rollup, no changes in usage
