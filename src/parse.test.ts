@@ -3,11 +3,17 @@ import { describe, test } from 'node:test';
 import * as path from 'node:path';
 import * as url from 'node:url';
 import * as fs from 'fs';
+import type { Scale } from 'chroma-js';
 import { parsePalette } from './parse.js';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const PATH = path.join(__dirname, '../fixtures');
 const FILENAMES = fs.readdirSync(PATH).filter(x => x.endsWith('.cpt'));
+
+// scale.colors() without arguments is missing in @types/chroma-js
+function getColors(scale: Scale): string[] {
+  return (scale as unknown as { colors(): string[] }).colors();
+}
 
 describe('parsePalette', () => {
   test('returns a color palette from a text', () => {
@@ -52,7 +58,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 100]);
-      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+      assert.deepStrictEqual(getColors(actual), ['#000000', '#ffffff']);
     }
   });
 
@@ -60,7 +66,7 @@ describe('parsePalette', () => {
     const actual = parsePalette('-100 darkblue\n0 lightblue\n0 green\n100 white\nnv black');
 
     assert.deepStrictEqual(actual.domain(), [-100, 0, 0, 100]);
-    assert.deepStrictEqual(actual.colors(), ['#00008b', '#add8e6', '#008000', '#ffffff']);
+    assert.deepStrictEqual(getColors(actual), ['#00008b', '#add8e6', '#008000', '#ffffff']);
   });
 
   test('ignores leading and trailing whitespace', () => {
@@ -68,7 +74,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text.split('\n').map(line => `\t ${line} \t\r`).join('\n'));
 
       assert.deepStrictEqual(actual.domain(), [0, 100]);
-      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+      assert.deepStrictEqual(getColors(actual), ['#000000', '#ffffff']);
     }
   });
 
@@ -82,7 +88,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+      assert.deepStrictEqual(getColors(actual), ['#000000', '#ffffff']);
     }
   });
 
@@ -94,7 +100,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.deepStrictEqual(getColors(actual), ['#ff0000', '#00ff00']);
       assert.strictEqual(actual(0.5).hex(), '#ffff00'); // it would be #808000 if interpolated in RGB
     }
   });
@@ -113,7 +119,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#000000', '#ffffff']);
+      assert.deepStrictEqual(getColors(actual), ['#000000', '#ffffff']);
     }
   });
 
@@ -127,7 +133,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.deepStrictEqual(getColors(actual), ['#ff0000', '#00ff00']);
       assert.strictEqual(actual(0.5).hex(), '#ffff00'); // it would be #808000 if interpolated in RGB
     }
   });
@@ -143,7 +149,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1, 1, 2]);
-      assert.deepStrictEqual(actual.colors(), colors);
+      assert.deepStrictEqual(getColors(actual), colors);
     }
   });
 
@@ -158,7 +164,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#0001ff', '#010203']);
+      assert.deepStrictEqual(getColors(actual), ['#0001ff', '#010203']);
     }
   });
 
@@ -170,7 +176,7 @@ describe('parsePalette', () => {
       const actual = parsePalette(text);
 
       assert.deepStrictEqual(actual.domain(), [0, 1]);
-      assert.deepStrictEqual(actual.colors(), ['#ff0000', '#00ff00']);
+      assert.deepStrictEqual(getColors(actual), ['#ff0000', '#00ff00']);
       assert.strictEqual(actual(0.5).hex(), '#ffff00'); // it would be #808000 if interpolated in RGB
     }
   });
