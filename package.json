@@ -51,7 +51,7 @@
     "rolldown-plugin-dts": "^0.31.3",
     "rollup-plugin-visualizer": "^7.3.0",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }
 }
